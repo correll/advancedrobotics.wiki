@@ -6,9 +6,7 @@ This wiki page documents the main components of the robotic platform we are deve
 ## IMU
 ## Occam Robotics
 Create UDEV Rules for Occam-
-
-By default, USB devices appear as device files that are only accessible by root on the system. You need to alter udev to have it change permissions when a device is plugged in. You can also do this manually if needed.
-Basically you must create a file:
+Create a file:
 /etc/udev/rules.d/occam.rules
 And add this line to it:
 
