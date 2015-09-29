@@ -25,32 +25,54 @@ bin/read_images_opencv
 # Actuators
 ## Differential tank drive
 Instructions on how drive Jaguar with Logitech Wireless Gamepad F710.
+
 1. In a terminal enter the following commands: 
+
 $ stty -F /dev/ttyUSB0 115200
+
 $ cd ~/catkin_ws
+
 $ roscore
+
 2. In a new terminal enter the following commands:
+
 $ sudo chmod a+rw /dev/input/js0
+
 $ rosparam set joy_node/dev "/dev/input/js0"
+
 $ rosrun joy joy_node
+
 3. In a new terminal enter the following commands:
+
 $ cd ~/catkin_ws/devel/lib/jaguar
+
 $ rosparam load ~/catkin_ws/src/jaguar/jaguar.yaml
+
 $ ./jaguar_node
+
 4. In a new terminal enter the following commands:
+
 $ cd ~/catkin_ws/devel/lib/jaguar
+
 $ ./jaguar_joystick
+
 5. Now you can control the Jaguar with the following controls via Logitech Wireless Gamepad F710:
+
 RIGHT-THUMBSTICK Forward - Drive Forwards
+
 RIGHT-THUMBSTICK back - Drive Backwards
+
 RIGHT-THUMBSTICK left - Turn Left
+
 RIGHT-THUMBSTICK right - Turn Right
+
 DIRECTIONAL-PAD up - Rotate Front Flippers Counter-Clockwise
+
 DIRECTIONAL-PAD down - Rotate Front Flipper Clockwise
+
 DIRECTIONAL-PAD right - Rotate Back Flippers Counter-Clockwise
+
 DIRECTIONAL-PAD left - Rotate Back Flipper Clockwise
-
-
 
 ## Stewart platform
 
