@@ -26,6 +26,7 @@ bin/read_images_opencv
 ## Differential tank drive
 Instructions on how drive Jaguar with Logitech Wireless Gamepad F710.
 ![](http://gaming.logitech.com/assets/47831/f710-gaming-gamepad-images.png)
+
 **In a terminal enter the following commands:** 
 
 $ stty -F /dev/ttyUSB0 115200
