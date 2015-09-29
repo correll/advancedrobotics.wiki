@@ -51,7 +51,7 @@ $ rosparam load ~/catkin_ws/src/jaguar/jaguar.yaml
 
 $ ./jaguar_node
 
-In a new terminal enter the following commands:
+**In a new terminal enter the following commands:**
 
 $ cd ~/catkin_ws/devel/lib/jaguar
 
