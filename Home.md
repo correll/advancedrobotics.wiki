@@ -103,4 +103,6 @@ Recharging Instructions:
 
 8. Do not leave batteries unattended while charging!
 
+For additional reference, please see pages 14 and 15 of the jaguar user manual.
+http://jaguar.drrobot.com/images/Jaguar_manual.pdf
  
