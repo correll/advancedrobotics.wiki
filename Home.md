@@ -86,6 +86,7 @@ The Jaguar is equipped with a Nvidia Jetson TK1.
 The robot is powered by four [LiPo battery packs](http://www.hobbyking.com/hobbyking/store/__24215__Turnigy_nano_tech_5000mah_3S_65_130C_Lipo_Pack_US_Warehouse_.html) that add up to 20Ah at 22.2V. 
 
 Recharging Instructions:
+
 1. From the program select menu, navigate to LiPo BATT using the blue arrow buttons, and then press the green start/enter button.
 
 2. Use the blue arrow buttons to change to LiPo BALANCE mode and press the green start/enter button again
