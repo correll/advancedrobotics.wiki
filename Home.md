@@ -1,9 +1,66 @@
 This wiki page documents the main components of the robotic platform we are developing.
 
+Overall Launch File: 
+```
+Location: /home/ubuntu/catkin_ws/src/single_launch
+Name of the Launch File: all_launch.launch
+Method to Launch: roslaunch all_launch.launch
+```
+
 # Sensors
 ## GPS
+
+We are using Garmin GPS System.
+```
+UDEV Rule : 
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403" , ATTRS{manufacturer}=="FTDI"  ,ATTRS{serial}=="AL00ITFV" ,  MODE="0666" , SYMLINK+="GPS_System"
+
+Launch File:
+<node pkg="nmea_navsat_driver" type="nmea_serial_driver" name="navsattest" respawn="true">
+   <param name="port" value="/dev/GPS_System"/>
+   <param name="baud" value="115200"/>
+   <remap from="fix" to="/gps/fix"/>
+   <remap from="vel" to="/gps/twist"/>
+</node>
+```
+
 ## Odometer
+
 ## IMU
+We are using 9 Degrees of Freedom - Razor IMU
+```
+UDEV Rule:
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403" , ATTRS{manufacturer}=="FTDI"  ,ATTRS{serial}=="A703EBFG" ,  MODE="0666" , SYMLINK+="IMU_System"
+
+Launch File:
+<node pkg="razor_imu_9dof" type="imu_node.py" name="imu" output="screen">
+    <rosparam file="$(find razor_imu_9dof)/config/my_razor.yaml" command="load"/>
+    <remap from="imu" to="/imu/data" /> 
+</node>
+```
+## Jaguar Node / Motor Controller
+```
+UDEV Rule: 
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403" , ATTRS{manufacturer}=="FTDI"  ,ATTRS{serial}=="AH02LWD6" ,  MODE="0666" , SYMLINK+="MOTOR_System" , RUN+="/bin/stty -F /dev/MOTOR_System 115200"
+
+Launch File:
+<node pkg="jaguar" type="jaguar_node" name="jaguar_node_info">
+	<param name="RobotCommMethod" value="Serial"/>
+	<param name="RobotID" value="arpg_jag"/>
+	<param name="RobotBaseIP" value="192.168.0.60"/>
+	<param name="RobotPortNum" value="10001"/>
+	<param name="RobotSerialPort" value="/dev/MOTOR_System"/>
+	<param name="RobotType" value="Jaguar"/>
+	<param name="MotorDir" value="1"/>
+	<param name="WheelRadius" value="0.135"/>
+	<param name="WheelDistance" value="0.45"/>
+	<param name="EncoderCircleCnt" value="190"/>
+	<param name="MinSpeed" value="0.1"/>
+	<param name="MaxSpeed" value="1.0"/>
+	<param name="Enable_IR" value="false"/>
+	<param name="Enable_US" value="false"/>
+</node>
+```
 ## Occam Robotics
 Create UDEV Rules for Occam-
 Create a file:
