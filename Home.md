@@ -164,6 +164,7 @@ For additional reference, please see pages 14 and 15 of the jaguar user manual.
 http://jaguar.drrobot.com/images/Jaguar_manual.pdf
 
 #Forward Kinematics
-![](https://drive.google.com/open?id=0B8X1g8wk01K5MmlpOVFtRTM3VE0)
+![](http://i.imgur.com/DcsAj3d.gif)
 
+where dot epsilon is the change in encoder measurement and dtrack is the distance between the two tracks.
  
