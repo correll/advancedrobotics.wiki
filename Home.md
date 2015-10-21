@@ -12,6 +12,7 @@ Method to Launch: roslaunch all_launch.launch
 ##Laser
 Pepperl Fuchs 2D-Laserscanner R2000
 [wiki ROS](http://wiki.ros.org/pepperl_fuchs_r2000)
+[Github](https://github.com/dillenberger/pepperl_fuchs)
 
 ## GPS
 
