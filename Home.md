@@ -8,6 +8,11 @@ Method to Launch: roslaunch all_launch.launch
 ```
 
 # Sensors
+
+##Laser
+Pepperl Fuchs 2D-Laserscanner R2000
+[wiki ROS](http://wiki.ros.org/pepperl_fuchs_r2000)
+
 ## GPS
 
 We are using Garmin GPS System.
