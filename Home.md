@@ -93,7 +93,7 @@ Instructions on how drive Jaguar with Logitech Wireless Gamepad F710.
 
 **In a terminal enter the following commands:** 
 
-$ stty -F /dev/ttyUSB0 115200
+$ stty -F /dev/ttyUSB2 115200
 
 $ cd ~/catkin_ws
 
