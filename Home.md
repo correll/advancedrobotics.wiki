@@ -25,8 +25,11 @@ To connect the scanner to the Tegra:
 **ROS DRIVER**
 
 ROS driver: https://github.com/dillenberger/pepperl_fuchs 
-The ROS node is called: r2000_node.
+
+The ROS node is called: r2000_node
+
 This publishes messages of type: sensor_msgs/LaserScan
+
 A launch file is used in order to include certain parameters (like the scanner's IP address).
 
 To launch only the ROS node, use the command:
