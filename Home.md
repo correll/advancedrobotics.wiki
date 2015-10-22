@@ -13,8 +13,6 @@ Method to Launch: roslaunch all_launch.launch
 Pepperl Fuchs 2D-Laserscanner R2000
 [wiki ROS](http://wiki.ros.org/pepperl_fuchs_r2000)
 
-We have setup the Laser Scanner to publish ROS messages. 
-
 **CONNECTION**
 
 To connect the scanner to the Tegra:
@@ -27,7 +25,7 @@ To connect the scanner to the Tegra:
 **ROS DRIVER**
 
 ROS driver: https://github.com/dillenberger/pepperl_fuchs 
-The ROS node is called: **r2000_node**
+The ROS node is called: r2000_node.
 This publishes messages of type: sensor_msgs/LaserScan
 A launch file is used in order to include certain parameters (like the scanner's IP address).
 
