@@ -1,5 +1,7 @@
 This wiki page documents the main components of the robotic platform we are developing.
 
+Temp IP 128.138.224.206
+
 Overall Launch File: 
 ```
 Location: /home/ubuntu/catkin_ws/src/single_launch
