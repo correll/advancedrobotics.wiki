@@ -98,6 +98,7 @@ Launch File:
 </node>
 ```
 ## Occam Robotics
+### Setting up the Occam camera
 Create UDEV Rules for Occam-
 Create a file:
 /etc/udev/rules.d/occam.rules
@@ -111,9 +112,23 @@ sudo service udev restart
 
 Then unplug and re-plug the camera, and it should appear with permissions 666, allowing any user on the system to talk to the camera with libusb.
 
-Run Occam Examples-
-In the Occamx directory, run
-bin/read_images_opencv
+The Occam camera driver is located in `~/occamdrivers/indigosdk-2.0.34`
+This also includes examples on how to use it. One of the examples shows how to read images into an OpenCV image object and display it: `/build/bin/read_images_opencv`. 
+
+### Using Occam images in ROS
+The node to publish the images in ROS can now be found here: `~/image_transport_ws/src/occam_publisher`
+
+To launch the node, run:  `rosrun occam_publisher occam_publisher`
+
+This publishes to the topic: `/occam/image`
+
+The `occam_publisher` node can publish either individual camera images, a tiled image or a stitched image (360 view). This can be passed as a command line argument to the node. The options are: `image0`, `image1`, `image2`, `image3`, `image4`, `image_tiles0`, `stitched_image0`. For example, if you need only the front camera, you would use: 
+
+ `rosrun occam_publisher occam_publisher "image0"`
+
+When no "image type" option is provided on the command-line, the default is `stitched_image0`. 
+
+
 
 # Actuators
 ## Differential tank drive
