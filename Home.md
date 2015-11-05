@@ -28,20 +28,17 @@ To connect the scanner to the Tegra:
 
 ROS driver: https://github.com/dillenberger/pepperl_fuchs 
 
-The ROS node is called: r2000_node
+The ROS node is called: `r2000_node`
 
-This publishes messages of type: sensor_msgs/LaserScan
+This publishes messages of type: `sensor_msgs/LaserScan`
 
 A launch file is used in order to include certain parameters (like the scanner's IP address).
 
-To launch only the ROS node, use the command:
-* roslaunch pepperl_fusch_r2000 r2000_node.launch
+To launch only the ROS node, use the command: `roslaunch pepperl_fusch_r2000 r2000_node.launch`
 
-To visualize using RViz, use the command:
-* roslaunch pepperl_fusch_r2000 gui_example.launch
+To visualize using RViz, use the command: `roslaunch pepperl_fusch_r2000 gui_example.launch`
 
-To access the LaserScan messages, use the command:
-* rostopic echo /r2000_driver_node/scan
+To access the LaserScan messages, use the command: `rostopic echo /r2000_driver_node/scan`
 
 
 ## GPS
