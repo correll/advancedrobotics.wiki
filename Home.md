@@ -1,6 +1,36 @@
 This wiki page documents the main components of the robotic platform we are developing.
 
-Temp IP 128.138.224.206
+# Connecting to the Jaguar
+
+Requirements: Ubuntu 14.04 LTS with ROS Indigo   
+1. Connect to jaguar_ap wi-fi (the password is changeme)   
+2. On your local computer add these two lines of code to ~/.bashrc:   
+```
+export ROS_MASTER_URI=http://192.168.205.1:11311
+export ROS_IP=$(ifconfig wlan0|grep -Po 't addr:\K[\d.]+')
+```   
+This creates two environment variables, ROS_MASTER_URI and ROS_IP. ROS_MASTER_URI is the URI of the master computer, more specifically the computer that will contain the roscore. We set the master to be the Jetson on the Jaguar.      
+
+In order to publish topics that are accessible to all the computers in the network, you must designate the origin of those topics. This is accomplished by setting the ROS_IP environment variable. Because we are connected via wi-fi to the Jaguar, you must use the IP address given to you by the Jaguar. So, we use the IP address associated with wlan0. If you have multiple wi-fi connections on your computer you may have to use another wlan IP.      
+
+It is important to note that if you are using ROS on another project or robot, do not put this in your bashrc, but rather execute those two lines of code for every terminal you open.   
+
+The IP address for the Jaguar, when connected to jaguar_ap, is 192.168.205.1. So to remotely access the Jaguar enter this into your terminal:
+```
+ssh ubuntu@192.168.205.1
+```   
+
+It will then ask you for a password, and the password is ubuntu. If you dislike memorizing IP addresses you can ssh into the Jaguar by name. To do with, modify /etc/hosts, so that it contains this line:
+```
+192.168.205.1   jaguar
+```   
+
+Now you can ssh into the jaguar by executing this line in the terminal:
+```
+ssh ubuntu@jaguar
+```
+
+
 
 Overall Launch File: 
 ```
@@ -216,9 +246,3 @@ Recharging Instructions:
 
 For additional reference, please see pages 14 and 15 of the jaguar user manual.
 http://jaguar.drrobot.com/images/Jaguar_manual.pdf
-
-#Forward Kinematics
-![](http://i.imgur.com/DcsAj3d.gif)
-
-where dot epsilon is the change in encoder measurement and dtrack is the distance between the two tracks.
- 
