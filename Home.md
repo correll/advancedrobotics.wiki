@@ -30,7 +30,18 @@ Now you can ssh into the jaguar by executing this line in the terminal:
 ssh ubuntu@jaguar
 ```
 
+##The Jaguar is not connected to the internet (for now)    
+If you want to add a file or directory to the Jaguar you have to do it via file transfer from a different computer. Do not disconnect the Ethernet cable attached to the Jaguar and plug in the Ethernet cable from skynet, you will not get internet (the Ethernet port has been configured for the laser scanner, hence it will not get internet.) So connect to jaguar_ap, and execute this line of code from your computer:
+```
+scp {file you want to transfer} ubuntu@192.168.205.1:~/{location where you want to put it on the Jaguar}
+```
 
+##Making files    
+Because the Jaguar cannot connect to the internet and is not constantly connected to a power source, making the files is particularly annoying and it requires you to travel to the future. Anyway if you modify a file and try to make it, it probably won't make because of a clock skew (it thinks files are written in the future, so it doesn't think it has been modified). So to actually make something the future must become the past (that’s deep). So change the date on the computer. I recommend changing it to your birthday 10 years from now to get you thinking about the future while you wait for your code to compile. So execute:    
+```
+sudo date {month of your birthday}{year of your birthday}{hour you were born}{minute you were born}2025
+```     
+This will probably give you an excuse to call your parents/guardian to ask what time you were born too. If you modify code for the jaguar node, laser scanner, or robot localization please contact me to get my birthday, so you set the clock beyond it (sorry for making things more complicated).
 
 Overall Launch File: 
 ```
