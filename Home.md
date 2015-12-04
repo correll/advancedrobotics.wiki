@@ -1,12 +1,12 @@
 This wiki page documents the main components of the robotic platform we are developing.
-
+IP UCBwireless jaguar ip 10.201.29.104
 # Connecting to the Jaguar
 
 Requirements: Ubuntu 14.04 LTS with ROS Indigo   
 1. Connect to jaguar_ap wi-fi (the password is changeme)   
 2. On your local computer add these two lines of code to ~/.bashrc:   
 ```
-export ROS_MASTER_URI=http://192.168.205.1:11311
+export ROS_MASTER_URI=http://10.201.29.104:11311
 export ROS_IP=$(ifconfig wlan0|grep -Po 't addr:\K[\d.]+')
 ```   
 This creates two environment variables, ROS_MASTER_URI and ROS_IP. ROS_MASTER_URI is the URI of the master computer, more specifically the computer that will contain the roscore. We set the master to be the Jetson on the Jaguar.      
