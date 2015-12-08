@@ -1,5 +1,5 @@
 This wiki page documents the main components of the robotic platform we are developing.
-IP UCBwireless jaguar ip 10.201.29.104
+IP UCBwireless jaguar ip 10.201.31.87
 # Connecting to the Jaguar
 
 Requirements: Ubuntu 14.04 LTS with ROS Indigo   
